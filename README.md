@@ -1,5 +1,12 @@
 # Ermentrout 2009 reaction diffusion system
 
+![Windows 25 build test](https://github.com/sebsjames/ermentrout2009/actions/workflows/windows-cmakevstudio-2025.yml/badge.svg)
+![Mac OS homebrew clang build test](https://github.com/sebsjames/ermentrout2009/actions/workflows/mac-cmakeninja-clang.yml/badge.svg)
+![Ubuntu clang 20 build test](https://github.com/sebsjames/ermentrout2009/actions/workflows/ubuntu-cmakeninja-clang20.yml/badge.svg)
+![Ubuntu clang 22 build test](https://github.com/sebsjames/ermentrout2009/actions/workflows/ubuntu-cmakeninja-clang22.yml/badge.svg)
+![Ubuntu gcc 15 build test](https://github.com/sebsjames/ermentrout2009/actions/workflows/ubuntu-cmakeninja-gcc15.yml/badge.svg)
+![Ubuntu gcc 16 build test](https://github.com/sebsjames/ermentrout2009/actions/workflows/ubuntu-cmakeninja-gcc16.yml/badge.svg)
+
 The Keller-Segal equations applied to sub-barrels in the rat or mouse whisker barrel cortex.
 
 This implements the system described in *Subbarrel Patterns in Somatosensory Cortical Barrels Can Emerge from Local Dynamic Instabilities* by Ermentrout, Simons and Land:
