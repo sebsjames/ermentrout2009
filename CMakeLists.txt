@@ -81,7 +81,6 @@ setup_module_variables_for_mathplot_readcurves (${MPLOT_READCURVES_SOURCE_DIR} $
 #
 find_package(HDF5 REQUIRED)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${HDF5_DEFINITIONS}")
-include_directories(${HDF5_INCLUDE_DIR})
 
 #
 # Compile two 'boilerplate' libraries - glad and the mathplot fontdata
@@ -118,7 +117,7 @@ target_sources(rd_modules
   FILES ${MY_RD_MODULES}
 )
 target_link_libraries(rd_modules OpenGL::GL Freetype::Freetype glfw glad mplot_fontdata ${HDF5_LIBRARIES})
-target_include_directories(rd_modules AFTER PRIVATE ${OPENGL_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${MPLOT_SOURCE_DIR} ${JSON_SOURCE_DIR}/include)
+target_include_directories(rd_modules AFTER PRIVATE ${OPENGL_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${MPLOT_SOURCE_DIR} ${JSON_SOURCE_DIR}/include ${HDF5_INCLUDE_DIR})
 
 #
 # Define the cmake target erm
