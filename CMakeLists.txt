@@ -55,16 +55,6 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DMPLOT_FONTS_DIR=\"\\\"${MPLOT_SOURCE_D
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DGL3_PROTOTYPES -DGL_GLEXT_PROTOTYPES")
 
 #
-# Include paths for module compilation
-#
-
-# mathplot needs these includes
-include_directories(${OPENGL_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${MPLOT_SOURCE_DIR})
-
-# This is required for compilation of the nlohmann/json module
-include_directories ("${JSON_SOURCE_DIR}/include")
-
-#
 # Define lists of module files to build. We pull in some definitions
 # of variables that list the modules in maths and mathplot
 #
@@ -99,10 +89,12 @@ include_directories(${HDF5_INCLUDE_DIR})
 
 # For mathplot, we must build the glad library here
 add_library(glad STATIC ${MPLOT_SOURCE_DIR}/mplot/glad/gl.c)
+target_include_directories(glad AFTER PRIVATE ${MPLOT_SOURCE_DIR})
 
 # We have to build the mathplot fonts data library - this packs up
 # some TTF fonts into an object file; they're unpacked at runtime.
 add_library(mplot_fontdata STATIC ${MPLOT_SOURCE_DIR}/mplot/VisualFaceAsm.cpp)
+target_include_directories(mplot_fontdata AFTER PRIVATE ${MPLOT_SOURCE_DIR})
 
 #
 # Compile a library with the mathplot and locally defined features we want
@@ -126,6 +118,7 @@ target_sources(rd_modules
   FILES ${MY_RD_MODULES}
 )
 target_link_libraries(rd_modules OpenGL::GL Freetype::Freetype glfw glad mplot_fontdata ${HDF5_LIBRARIES})
+target_include_directories(rd_modules AFTER PRIVATE ${OPENGL_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${MPLOT_SOURCE_DIR} ${JSON_SOURCE_DIR}/include)
 
 #
 # Define the cmake target erm
